@@ -1,0 +1,54 @@
+# Example presets. On first run this file is copied to presets.toml,
+# which is YOUR copy: edit that one. Updates to this example never overwrite it.
+#
+# Run a preset:   python briefing.py --preset markets
+# or pick it from the dropdown in the app. Anything here can be overridden on the command line.
+# Preset names with spaces need quotes:  ["My preset"]
+
+[defaults]
+lang = "en"
+minutes = 5
+backend = "cli"            # "cli" = Claude Code on your subscription, "api" = Anthropic API
+listener = "someone who follows the markets closely; skip the basics, focus on what changed and why it matters"
+# voice = "voices/me.wav"  # 5–15 s of clean speech to clone; omit for the default voice
+# copy_to = "~/OneDrive/Briefings"   # a synced folder so the MP3 lands on your phone
+exaggeration = 0.5
+cfg_weight = 0.5
+speed = 0.8                # 1.0 = Chatterbox's natural pace; lower = slower
+
+[markets]
+topic = "What moved global equity markets in the last 24 hours, and what is on the calendar today?"
+focus = "Cover index moves, rates and FX briefly; spend most time on notable company news, earnings and guidance changes."
+minutes = 5
+
+[semis]
+topic = "Semiconductor and AI infrastructure news from the past week"
+focus = "Earnings, guidance, capex announcements, export-control developments, supply chain (TSMC, ASML, Nvidia, memory). Flag anything that changes the investment narrative."
+minutes = 7
+
+["Earnings yesterday"]
+topic = "Give me a brief overview of the most important results reported yesterday. Focus on the largest companies that act as bellwethers for their industry. Skip exact sales and profit figures; give growth versus consensus and what drove it. Important management comments, especially ones that moved the share price, are key."
+minutes = 10
+
+["Earnings specific name"]
+topic = "Give me an overview of X's results. Compare them with peers and with the company's previous releases. Is it progressing in line with earlier comments? What is management saying?"
+minutes = 10
+
+["Portfolio recap"]
+topic = "Recap the most important news from the past 24 hours on my portfolio and watchlist."
+focus = """
+Rank by importance and skip anything minor.
+
+Portfolio: COMPANY A, COMPANY B, COMPANY C   <- replace with your own holdings
+Watchlist: COMPANY D, COMPANY E              <- or delete this line
+
+What matters most:
+- Market-moving press releases from these companies or their direct peers
+- Reported figures (earnings, guidance, KPIs)
+- Sector news that affects them
+- Notable insider buying or selling
+- Interviews with management or major shareholders
+
+Lead with the single most important item, then go company by company, only where there is news. Give figures and the reason for any share price move. List sources at the end.
+"""
+minutes = 10

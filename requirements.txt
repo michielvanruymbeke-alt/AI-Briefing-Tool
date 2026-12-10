@@ -1,0 +1,6 @@
+# Python 3.11 (Chatterbox is developed and tested on 3.11). See README for the full setup.
+chatterbox-tts
+gradio
+pypdf          # PDF uploads
+python-docx    # Word uploads
+anthropic      # only needed for --backend api
